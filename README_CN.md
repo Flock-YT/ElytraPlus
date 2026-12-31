@@ -112,7 +112,7 @@ Bukkit 配置文件在 `plugins/ElytraPlus/config.yml`，首次启动后自动�
 
 单类测试使用 `./gradlew :bukkit:test --tests '*FlightManagerTest'`，共享核心测试使用 `./gradlew :shared:test`。Gradle 自动发现工具链；必要时通过 `-Porg.gradle.java.installations.paths=<jdk21>,<jdk25>` 指定。清理会删除整个 Fabric 构建目录。
 
-CI 校验两端后发布同一批已验证的 JAR、SHA-256 和 Fabric 代码报告。仅版本变化或手动触发才发布；此次迁移保持版本 2.0.2。
+CI 校验两端后发布同一批已验证的 JAR、SHA-256 和 Fabric 代码报告。发布方式见下方日期版本发布手册。
 
 ## 常见问题
 
@@ -126,3 +126,5 @@ CI 校验两端后发布同一批已验证的 JAR、SHA-256 和 Fabric 代码报
 [MIT 许可证](LICENSE)。
 
 [![ElytraPlus 插件安装量统计图](https://bstats.org/signatures/bukkit/ElytraPlus.svg)](https://bstats.org/plugin/bukkit/ElytraPlus/34208)
+
+[日期版本发布手册](docs/RELEASING.md)

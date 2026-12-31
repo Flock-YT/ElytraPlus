@@ -19,6 +19,8 @@ fi
 artifact="ElytraPlus-$version.jar"
 fabric_artifact="ElytraPlus-Fabric-$version.jar"
 fabric_report="ElytraPlus-Fabric-$version-verification.json"
+root="$(cd "$(dirname "$0")/.." && pwd)"
+notes="$root/changelog/$version.md"
 cd "$artifact_directory"
 shasum -a 256 -c "$artifact.sha256"
 actual_sha256="$(shasum -a 256 "$artifact")"
@@ -47,9 +49,11 @@ release_args=(release create "v$version" "$artifact" "$artifact.sha256"
   "$fabric_artifact" "$fabric_artifact.sha256" "$fabric_report"
   --target "${GITHUB_SHA:?Missing release commit SHA}"
   --title "ElytraPlus v$version"
-  --generate-notes)
+  --notes-file "$notes")
 if [[ ! "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
   release_args+=(--prerelease --latest=false)
+else
+  release_args+=(--latest)
 fi
 
 gh "${release_args[@]}"

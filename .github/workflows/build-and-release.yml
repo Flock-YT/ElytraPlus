@@ -30,12 +30,19 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Test calendar numbering
+        run: python3 tests/test_calver.py
       - name: Detect project version change
         id: version
         env:
           BEFORE_SHA: ${{ github.event.before }}
           EVENT_NAME: ${{ github.event_name }}
         run: python3 scripts/detect-release.py
+      - name: Validate the next tag and notes
+        if: steps.version.outputs.should_release == 'true'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: python3 scripts/calver.py --check "$TAG"
 
   build:
     needs: detect-version
@@ -140,6 +147,12 @@ jobs:
             exit 1
           fi
 
+      - name: Recheck the release date and sequence after the build
+        env:
+          VERSION: ${{ needs.detect-version.outputs.version }}
+        run: |
+          git fetch --tags origin
+          python3 scripts/calver.py --check "v$VERSION"
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

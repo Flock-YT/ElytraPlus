@@ -110,7 +110,7 @@ Use the Gradle Wrapper; Maven is no longer needed. `shared/` is the platform-fre
 
 Artifacts are `bukkit/build/libs/ElytraPlus-<version>.jar` and `fabric/build/libs/ElytraPlus-Fabric-<version>.jar`. Use `:bukkit:build` / `:fabric:build` and their `clean` tasks, or `bukkitClean` / `fabricClean`, for platform-specific work. IDE import exposes three sibling modules without configuring the game build. Cleaning removes all Fabric build outputs.
 
-Run one regression class with `./gradlew :bukkit:test --tests '*FlightManagerTest'`, or shared tests with `./gradlew :shared:test`. Gradle discovers toolchains; use `-Porg.gradle.java.installations.paths=<jdk21>,<jdk25>` when needed. CI publishes the exact verified JARs, SHA-256 sidecars and Fabric code report after both platforms pass. Version changes or manual dispatch trigger releases; this migration keeps version 2.0.2.
+Run one regression class with `./gradlew :bukkit:test --tests '*FlightManagerTest'`, or shared tests with `./gradlew :shared:test`. Gradle discovers toolchains; use `-Porg.gradle.java.installations.paths=<jdk21>,<jdk25>` when needed. CI publishes the exact verified JARs, SHA-256 sidecars and Fabric code report after both platforms pass. See the CalVer release guide below.
 
 
 ## Common questions
@@ -125,3 +125,5 @@ For other problems, [report an issue](https://github.com/Flock-YT/ElytraPlus/iss
 [MIT license](LICENSE).
 
 [![ElytraPlus Plugin Installation Chart](https://bstats.org/signatures/bukkit/ElytraPlus.svg)](https://bstats.org/plugin/bukkit/ElytraPlus/34208)
+
+[CalVer release guide](docs/RELEASING.md)
